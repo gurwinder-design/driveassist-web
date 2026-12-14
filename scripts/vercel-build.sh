@@ -6,7 +6,8 @@
 #                   it the site gives on-device feedback only.
 set -euo pipefail
 
-export PATH="$PWD/.flutter/bin:$PATH"
+# .tools/bin holds the unzip stand-in when the machine has no unzip.
+export PATH="$PWD/.flutter/bin:$PWD/.tools/bin:$PATH"
 cd app
 flutter pub get
 flutter test
