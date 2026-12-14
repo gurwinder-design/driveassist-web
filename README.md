@@ -17,9 +17,26 @@ or recorded with the browser camera (WebM), and phone browsers add motion sensor
 
 - Serve it from the review server: `WEB_DIR=../app/build/web uvicorn app.main:app` serves the site at `/`
   next to the API, so no other setup is needed.
-- Or host it elsewhere (the `driveassist-web` repo deploys it to GitHub Pages) and build with
+- Or host it on Vercel (below) and point it at a review server with
   `--dart-define=REVIEW_SERVER=https://your-server`. The server must use https and list the site in
   `ALLOWED_ORIGINS`.
+
+## Hosting on Vercel
+
+This repository deploys as a static site on Vercel (`vercel.json`). Vercel has no Flutter, so
+`scripts/vercel-install.sh` fetches Flutter 3.50.1 and `scripts/vercel-build.sh` runs the tests and
+`flutter build web` into `app/build/web`.
+
+1. Vercel › Add New › Project › import `gurwinder-design/driveassist-web`. Leave the framework as
+   *Other*; the settings come from `vercel.json`.
+2. Optional: Settings › Environment Variables › `REVIEW_SERVER` = the https address of your review
+   server, then redeploy. On that server set `ALLOWED_ORIGINS=https://<your-project>.vercel.app`.
+3. Every push to `main` deploys; other branches get preview URLs.
+
+The first build takes a few minutes while Flutter downloads.
+
+Without `REVIEW_SERVER` the site gives on-device feedback only. That comes from motion sensors, so
+videos imported on a computer get no moments until a review server is connected.
 
 ## Design
 

@@ -11,3 +11,7 @@ dist/
 *.aab
 .DS_Store
 app/android/build/
+
+# Flutter SDK fetched by the Vercel install step
+.flutter/
+.vercel/
