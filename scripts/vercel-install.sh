@@ -5,7 +5,9 @@
 set -euo pipefail
 
 FLUTTER_VERSION="${FLUTTER_VERSION:-3.50.1}"
-ROOT="$PWD"
+# Work from the repo root, whatever folder Vercel starts in.
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
 
 have() { command -v "$1" >/dev/null 2>&1; }
 for tool in git unzip curl python3 tar; do

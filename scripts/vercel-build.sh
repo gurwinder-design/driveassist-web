@@ -6,6 +6,9 @@
 #                   it the site gives on-device feedback only.
 set -euo pipefail
 
+# Work from the repo root, whatever folder Vercel starts in.
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
 # .tools/bin holds the unzip stand-in when the machine has no unzip.
 export PATH="$PWD/.flutter/bin:$PWD/.tools/bin:$PATH"
 cd app
